@@ -1,0 +1,126 @@
+{
+  "quizzes": [
+    {
+      "title": "Địa lý Châu Âu",
+      "description": "Test kiến thức về các thủ đô và thành phố lớn châu Âu"
+    },
+    {
+      "title": "Lịch sử Thế Giới",
+      "description": "Kiểm tra kiến thức về các sự kiện lịch sử quan trọng"
+    },
+    {
+      "title": "Khoa học Tự nhiên",
+      "description": "Câu hỏi về Vật lý, Hóa học, Sinh học"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Thủ đô của Pháp là gì?",
+      "options": ["London", "Paris", "Berlin", "Madrid"],
+      "keywords": ["capital", "France", "Europe"],
+      "correctAnswerIndex": 1
+    },
+    {
+      "text": "Thủ đô của Đức là gì?",
+      "options": ["Munich", "Berlin", "Hamburg", "Cologne"],
+      "keywords": ["capital", "Germany", "Europe"],
+      "correctAnswerIndex": 1
+    },
+    {
+      "text": "Thủ đô của Anh là gì?",
+      "options": ["Liverpool", "Manchester", "London", "Birmingham"],
+      "keywords": ["capital", "UK", "Europe"],
+      "correctAnswerIndex": 2
+    },
+    {
+      "text": "Thủ đô của Ý là gì?",
+      "options": ["Milan", "Rome", "Venice", "Florence"],
+      "keywords": ["capital", "Italy", "Europe"],
+      "correctAnswerIndex": 1
+    },
+    {
+      "text": "Thủ đô của Tây Ban Nha là gì?",
+      "options": ["Barcelona", "Madrid", "Seville", "Valencia"],
+      "keywords": ["capital", "Spain", "Europe"],
+      "correctAnswerIndex": 1
+    },
+    {
+      "text": "Năm nào Chiến tranh Thế giới II kết thúc?",
+      "options": ["1943", "1944", "1945", "1946"],
+      "keywords": ["WWII", "history", "war"],
+      "correctAnswerIndex": 2
+    },
+    {
+      "text": "Ai là người phát hiện ra nhân tố Penicillin?",
+      "options": ["Louis Pasteur", "Alexander Fleming", "Marie Curie", "Isaac Newton"],
+      "keywords": ["history", "medicine", "science"],
+      "correctAnswerIndex": 1
+    },
+    {
+      "text": "Công thức hóa học của muối ăn là gì?",
+      "options": ["NaCl", "KCl", "CaCl", "MgCl"],
+      "keywords": ["chemistry", "science", "salt"],
+      "correctAnswerIndex": 0
+    }
+  ],
+  "testRequests": {
+    "createQuiz": {
+      "method": "POST",
+      "url": "http://localhost:3000/quizzes",
+      "body": {
+        "title": "Địa lý Châu Á",
+        "description": "Kiểm tra kiến thức về các thủ đô châu Á"
+      }
+    },
+    "createQuestion": {
+      "method": "POST",
+      "url": "http://localhost:3000/questions",
+      "body": {
+        "text": "Thủ đô của Nhật Bản là gì?",
+        "options": ["Seoul", "Tokyo", "Bangkok", "Hanoi"],
+        "keywords": ["capital", "Japan", "Asia"],
+        "correctAnswerIndex": 1
+      }
+    },
+    "getAllQuizzes": {
+      "method": "GET",
+      "url": "http://localhost:3000/quizzes"
+    },
+    "getAllQuestions": {
+      "method": "GET",
+      "url": "http://localhost:3000/questions"
+    },
+    "getQuizByKeyword": {
+      "method": "GET",
+      "url": "http://localhost:3000/quizzes/{quizId}/populate"
+    },
+    "addQuestionToQuiz": {
+      "method": "POST",
+      "url": "http://localhost:3000/quizzes/{quizId}/question",
+      "body": {
+        "text": "Câu hỏi mới",
+        "options": ["Đáp án 1", "Đáp án 2", "Đáp án 3"],
+        "keywords": ["keyword1", "keyword2"],
+        "correctAnswerIndex": 0
+      }
+    },
+    "addQuestionsToQuiz": {
+      "method": "POST",
+      "url": "http://localhost:3000/quizzes/{quizId}/questions",
+      "body": [
+        {
+          "text": "Câu hỏi 1",
+          "options": ["Đáp án 1", "Đáp án 2"],
+          "keywords": ["kw1"],
+          "correctAnswerIndex": 0
+        },
+        {
+          "text": "Câu hỏi 2",
+          "options": ["Đáp án 1", "Đáp án 2"],
+          "keywords": ["kw2"],
+          "correctAnswerIndex": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!-- Main Content Area -->
+<main class="max-w-7xl mx-auto px-8 pt-16 pb-24">
+    <!-- Hero Section -->
+    <section class="mb-20">
+        <h1 class="text-[3.5rem] font-extrabold leading-tight tracking-[-0.02em] text-on-surface max-w-2xl">
+            Welcome to Question Bank Management
+        </h1>
+    </section>
+
+    <!-- Bento-inspired Management Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Quizzes Card -->
+        <div class="group relative overflow-hidden bg-surface-container-lowest rounded-xl p-10 shadow-[0_12px_32px_rgba(0,62,199,0.04)] hover:shadow-[0_24px_48px_rgba(0,62,199,0.08)] transition-all duration-500 flex flex-col justify-between min-h-[400px]">
+            <!-- Subtle Gradient Accent -->
+            <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-primary/5 to-transparent rounded-bl-full pointer-events-none"></div>
+            <div>
+                <div class="w-16 h-16 bg-primary-fixed flex items-center justify-center rounded-lg mb-8">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="quiz">quiz</span>
+                </div>
+                <h2 class="text-3xl font-bold tracking-tight mb-4">Quizzes</h2>
+                <p class="text-on-surface-variant text-lg leading-relaxed max-w-sm">
+                    Create, organize, and deploy immersive assessments with real-time analytics.
+                </p>
+            </div>
+            <div class="mt-12">
+                <a href="/quizzes" class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-lg inline-flex items-center gap-3 hover:bg-primary-container transition-all duration-300 transform active:scale-95 shadow-[0_4px_12px_rgba(0,62,199,0.2)]">
+                    Manage Quizzes
+                    <span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Decorative Background Element -->
+            <img class="absolute -bottom-10 -right-10 w-40 opacity-5 grayscale group-hover:grayscale-0 group-hover:opacity-10 transition-all duration-700" alt="Modern 3D geometric shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe8ndHbRCcM45lvxGi4DWavW-VP4ZEsXzRGI4mSRu6v8wKlf8ew2VhaBGXeKUmP4WI7BSp9SrjG2rwtk7Q33CiBeNvsvpagtg7pzFwLCO-7xjtnfSgUlQdDd0DCYEphRfBCvRbIbbxkpAfYZS3sSWwPw2NcNbSsa82pg4tY3fvZmPLoKu1V1bR8Bh68y0B6bVGtnclsQa1dnJWho2gf1M2VyL2LNXIPg6gpAvejilyQcVj5720YbPc-I6ZhMAOQKxsFlp7YjbI0gst"/>
+        </div>
+
+        <!-- Questions Card -->
+        <div class="group relative overflow-hidden bg-surface-container-low rounded-xl p-10 transition-all duration-500 flex flex-col justify-between min-h-[400px]">
+            <!-- Subtle Pattern Overlay -->
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#003ec7 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div>
+                <div class="w-16 h-16 bg-white flex items-center justify-center rounded-lg mb-8 shadow-sm">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="help_center">help_center</span>
+                </div>
+                <h2 class="text-3xl font-bold tracking-tight mb-4">Questions</h2>
+                <p class="text-on-surface-variant text-lg leading-relaxed max-w-sm">
+                    Build a robust library of diverse question types and knowledge blocks.
+                </p>
+            </div>
+            <div class="mt-12">
+                <a href="/questions" class="bg-white text-primary border border-primary/10 px-8 py-4 rounded-full font-bold text-lg inline-flex items-center gap-3 hover:bg-primary-fixed transition-all duration-300 transform active:scale-95">
+                    Manage Questions
+                    <span class="material-symbols-outlined text-xl" data-icon="database">database</span>
+                </a>
+            </div>
+            <!-- Decorative Background Element -->
+            <img class="absolute -bottom-12 -right-8 w-44 opacity-5 grayscale group-hover:grayscale-0 group-hover:opacity-10 transition-all duration-700" alt="Architectural blueprints" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRMVM-WBmk1FFbVjOAwoNvrnEbHjPEMzD08XoAuIeVxASsjacmG0XQhA2sgj2167M-2fPboh9SgGkATCRY0EuZ_Q7gJw82BcZp6l0wBjDseo6KH_nRmWzw41qGtFoxq2mg9fm2RLuTXBfWJBTSiFcipvL9gYJts64T500HJz8W1oQGJOns0OtYdYAsS8niggSS7ZJzfdw8LOkyusSQpkLXbRaHEzsQB72_8NY4Ggad05TwOiUJdkyHCqYUD9Hu5mVfrcSsRFmrAS80"/>
+        </div>
+    </div>
+
+    <!-- Secondary Insights Grid (Asymmetric) -->
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="md:col-span-2 bg-white rounded-xl p-10 flex flex-col md:flex-row gap-8 items-center ghost-border">
+            <div class="flex-1">
+                <span class="text-xs font-bold uppercase tracking-widest text-primary mb-4 block">System Status</span>
+                <h3 class="text-2xl font-bold mb-2">Performance at a glance</h3>
+                <p class="text-on-surface-variant">Your educators have deployed 128 quizzes this week with a 94% completion rate.</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="h-24 w-1 bg-surface-container-highest rounded-full overflow-hidden flex flex-col justify-end">
+                    <div class="bg-primary w-full h-[60%]"></div>
+                </div>
+                <div class="h-24 w-1 bg-surface-container-highest rounded-full overflow-hidden flex flex-col justify-end">
+                    <div class="bg-primary w-full h-[85%]"></div>
+                </div>
+                <div class="h-24 w-1 bg-surface-container-highest rounded-full overflow-hidden flex flex-col justify-end">
+                    <div class="bg-primary w-full h-[40%]"></div>
+                </div>
+                <div class="h-24 w-1 bg-surface-container-highest rounded-full overflow-hidden flex flex-col justify-end">
+                    <div class="bg-primary w-full h-[95%]"></div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-primary-container text-on-primary-container rounded-xl p-10 flex flex-col justify-between">
+            <span class="material-symbols-outlined text-4xl" data-icon="bolt">bolt</span>
+            <div>
+                <h3 class="text-xl font-bold mb-2">Quick Start</h3>
+                <p class="text-sm opacity-80">Launch a new session in under 30 seconds.</p>
+            </div>
+        </div>
+    </div>
+</main>

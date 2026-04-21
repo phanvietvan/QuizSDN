@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+
+<!-- Main Content Area -->
+<main class="max-w-4xl mx-auto pt-8 pb-24">
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center gap-2 mb-8 text-sm font-medium text-on-surface-variant/60">
+        <a class="hover:text-primary transition-colors" href="/quizzes">Quizzes</a>
+        <span class="material-symbols-outlined text-xs">chevron_right</span>
+        <a class="hover:text-primary transition-colors" href="/quizzes/<%= quizId %>">Quiz Details</a>
+        <span class="material-symbols-outlined text-xs">chevron_right</span>
+        <span class="text-on-surface">Add Question</span>
+    </nav>
+    
+    <!-- Form Container -->
+    <div class="bg-white rounded-[2rem] p-10 md:p-14 shadow-[0_20px_50px_rgba(0,62,199,0.06)] border border-surface-container-high transition-all hover:shadow-[0_30px_70px_rgba(0,62,199,0.1)]">
+        <div class="mb-12 flex items-center gap-4">
+            <div class="w-14 h-14 bg-primary-fixed flex items-center justify-center rounded-2xl text-primary">
+                <span class="material-symbols-outlined text-3xl">add_circle</span>
+            </div>
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight text-on-surface">Add Question to Quiz</h1>
+                <p class="text-on-surface-variant">Define your question and possible answers below.</p>
+            </div>
+        </div>
+        
+        <form action="/quizzes/<%= quizId %>/add-question" method="POST" class="space-y-8">
+            <!-- Question Text -->
+            <div class="space-y-3">
+                <label class="block text-sm font-bold tracking-wide uppercase text-on-surface-variant ml-1" for="text">Question Text</label>
+                <textarea name="text" id="text" required minlength="5" rows="4" placeholder="Enter the question here..."
+                    class="w-full bg-surface-container-low border-0 rounded-2xl p-6 focus:ring-2 focus:ring-primary/20 focus:outline-none focus:bg-white focus:border focus:border-primary transition-all duration-300 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] text-on-surface font-medium resize-none"></textarea>
+            </div>
+            
+            <!-- Options -->
+            <div class="space-y-3">
+                <label class="block text-sm font-bold tracking-wide uppercase text-on-surface-variant ml-1" for="options">Options (comma-separated)</label>
+                <input name="options" id="options" type="text" required placeholder="Option 1, Option 2, Option 3, Option 4"
+                    class="w-full h-16 bg-surface-container-low border-0 rounded-2xl px-6 focus:ring-2 focus:ring-primary/20 focus:outline-none focus:bg-white focus:border focus:border-primary transition-all duration-300 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] text-on-surface font-medium"/>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Correct Answer Index -->
+                <div class="space-y-3">
+                    <label class="block text-sm font-bold tracking-wide uppercase text-on-surface-variant ml-1" for="correctAnswerIndex">Correct Answer Index</label>
+                    <input name="correctAnswerIndex" id="correctAnswerIndex" type="number" min="0" value="0" required
+                        class="w-full h-16 bg-surface-container-low border-0 rounded-2xl px-6 focus:ring-2 focus:ring-primary/20 focus:outline-none focus:bg-white focus:border focus:border-primary transition-all duration-300 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] text-on-surface font-medium"/>
+                </div>
+                <!-- Keywords -->
+                <div class="space-y-3">
+                    <label class="block text-sm font-bold tracking-wide uppercase text-on-surface-variant ml-1" for="keywords">Keywords (comma-separated)</label>
+                    <input name="keywords" id="keywords" type="text" required placeholder="general, knowledge, core"
+                        class="w-full h-16 bg-surface-container-low border-0 rounded-2xl px-6 focus:ring-2 focus:ring-primary/20 focus:outline-none focus:bg-white focus:border focus:border-primary transition-all duration-300 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] text-on-surface font-medium"/>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex items-center justify-end gap-4 pt-8">
+                <a href="/quizzes/<%= quizId %>" class="px-8 py-4 font-bold text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-full transition-all active:scale-95">
+                    Cancel
+                </a>
+                <button type="submit" class="bg-primary text-on-primary px-10 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(0,62,199,0.25)] hover:shadow-[0_15px_30px_rgba(0,62,199,0.35)] hover:-translate-y-0.5 transition-all duration-300 active:scale-95 flex items-center gap-2">
+                    Add to Quiz
+                    <span class="material-symbols-outlined text-lg">add</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

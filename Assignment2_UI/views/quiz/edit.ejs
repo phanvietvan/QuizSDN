@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<div class="max-w-3xl mx-auto">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-12">
+        <a href="/quizzes" class="hover:text-primary transition-colors">Quizzes</a>
+        <span class="material-symbols-outlined text-sm">chevron_right</span>
+        <span class="font-bold text-on-surface">Edit Quiz</span>
+    </nav>
+
+    <div class="bg-white rounded-[2.5rem] p-10 md:p-16 shadow-[0_24px_64px_rgba(0,0,0,0.04)] border border-outline-variant/30">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-16 h-16 bg-primary-fixed flex items-center justify-center rounded-2xl text-primary">
+                <span class="material-symbols-outlined text-3xl">edit_note</span>
+            </div>
+            <div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Modify Quiz</h2>
+                <p class="text-on-surface-variant">Update the primary details for this assessment.</p>
+            </div>
+        </div>
+        
+        <form action="/quizzes/<%= quiz._id %>?_method=PUT" method="POST" class="space-y-8">
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-on-surface-variant uppercase tracking-widest ml-1">Quiz Title</label>
+                <input type="text" name="title" required minlength="3" value="<%= quiz.title %>"
+                    class="w-full px-6 py-4 bg-surface-container-low border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-2xl transition-all outline-none text-on-surface font-medium">
+            </div>
+            
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-on-surface-variant uppercase tracking-widest ml-1">Description</label>
+                <textarea name="description" rows="5" maxlength="500"
+                    placeholder="Briefly describe what this quiz covers..."
+                    class="w-full px-6 py-4 bg-surface-container-low border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-2xl transition-all outline-none text-on-surface font-medium resize-none"><%= quiz.description %></textarea>
+            </div>
+
+            <div class="pt-6 flex flex-col md:flex-row items-center gap-4">
+                <button type="submit" class="w-full md:w-auto bg-primary text-on-primary px-10 py-4 rounded-full font-extrabold text-lg hover:bg-primary-container transition-all active:scale-95 shadow-[0_8px_20px_rgba(0,62,199,0.2)]">
+                    Save Changes
+                </button>
+                <a href="/quizzes" class="w-full md:w-auto text-center px-10 py-4 rounded-full font-bold text-on-surface-variant hover:bg-surface-container transition-all">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

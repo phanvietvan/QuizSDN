@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{{title}}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "on-tertiary-fixed-variant": "#891e00",
+                        "surface-container-highest": "#e1e1ef",
+                        "on-surface": "#191b25",
+                        "tertiary-fixed": "#ffdbd2",
+                        "tertiary": "#952200",
+                        "outline-variant": "#c3c5d9",
+                        "surface-container": "#ededfb",
+                        "surface-container-high": "#e7e7f5",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary-fixed-variant": "#0038b6",
+                        "on-secondary-fixed": "#001452",
+                        "inverse-primary": "#b7c4ff",
+                        "on-secondary-fixed-variant": "#2b418f",
+                        "on-background": "#191b25",
+                        "on-tertiary-container": "#ffddd5",
+                        "on-surface-variant": "#434656",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4a1",
+                        "on-primary-fixed": "#001452",
+                        "inverse-on-surface": "#f0effe",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#253b89",
+                        "outline": "#737688",
+                        "secondary-fixed": "#dde1ff",
+                        "primary-container": "#0052ff",
+                        "surface-dim": "#d9d9e7",
+                        "error-container": "#ffdad6",
+                        "primary": "#003ec7",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "secondary": "#4459a8",
+                        "secondary-fixed-dim": "#b7c4ff",
+                        "inverse-surface": "#2e303a",
+                        "surface": "#fbf8ff",
+                        "background": "#fbf8ff",
+                        "on-tertiary-fixed": "#3c0800",
+                        "surface-tint": "#004ced",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e1e1ef",
+                        "tertiary-container": "#bf3003",
+                        "surface-bright": "#fbf8ff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#dfe3ff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#95aafe",
+                        "surface-container-low": "#f3f2ff"
+                },
+                "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                },
+                "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                }
+              },
+            },
+          }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ghost-border {
+            outline: 1px solid rgba(195, 197, 217, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen selection:bg-primary-fixed selection:text-primary">
+    <!-- TopNavBar Navigation Shell -->
+    <nav class="sticky top-0 z-50 flex justify-between items-center px-8 py-3 max-w-7xl mx-auto rounded-full mt-4 mx-4 bg-white/70 backdrop-blur-2xl shadow-[0_12px_32px_rgba(0,62,199,0.06)]">
+        <a href="/" class="text-2xl font-extrabold tracking-tighter text-slate-900">QuizMaster</a>
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center gap-8">
+            <a class="font-manrope text-base font-bold tracking-tight text-blue-600 border-b-2 border-blue-600 transform transition-transform duration-200 active:scale-95" href="/quizzes">Quizzes</a>
+            <a class="font-manrope text-base font-medium tracking-tight text-slate-500 hover:bg-blue-50/50 hover:text-blue-600 transition-all duration-300 transform transition-transform duration-200 active:scale-95" href="/questions">Questions</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="/login" class="p-2 text-slate-500 hover:text-blue-600 transition-colors transform transition-transform duration-200 active:scale-95">
+                <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+            </a>
+        </div>
+    </nav>
+
+    {{{body}}}
+
+    <!-- Footer Shell -->
+    <footer class="w-full rounded-t-[3rem] mt-20 bg-[#fbf8ff] flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6">
+        <div class="flex flex-col gap-2">
+            <span class="font-bold text-slate-900 text-lg">QuizMaster</span>
+            <p class="font-manrope text-sm text-slate-500">© 2024 QuizMaster. Crafted with Fluid Architecture.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-8">
+            <a class="font-manrope text-sm text-slate-500 hover:text-blue-500 transition-colors cursor-pointer" href="#">Privacy Policy</a>
+            <a class="font-manrope text-sm text-slate-500 hover:text-blue-500 transition-colors cursor-pointer" href="#">Terms of Service</a>
+            <a class="font-manrope text-sm text-slate-500 hover:text-blue-500 transition-colors cursor-pointer" href="#">Help Center</a>
+            <a class="font-manrope text-sm text-slate-500 hover:text-blue-500 transition-colors cursor-pointer" href="#">Contact Us</a>
+        </div>
+    </footer>
+</body>
+</html>

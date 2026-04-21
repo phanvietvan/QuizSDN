@@ -1,0 +1,89 @@
+<%- include('../partials/header') %>
+
+<div class="max-w-4xl mx-auto">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-12">
+        <a href="/questions" class="hover:text-primary transition-colors">Questions</a>
+        <span class="material-symbols-outlined text-sm">chevron_right</span>
+        <span class="font-bold text-on-surface">Question Details</span>
+    </nav>
+
+    <div class="bg-white rounded-[2.5rem] p-10 md:p-16 shadow-[0_24px_64px_rgba(0,0,0,0.04)] border border-outline-variant/30">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-primary-fixed flex items-center justify-center rounded-2xl text-primary">
+                    <span class="material-symbols-outlined text-3xl">pageview</span>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Knowledge Asset</h2>
+                    <p class="text-on-surface-variant">Detailed view of the banked question and its metadata.</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <a href="/questions/<%= question._id %>/edit" class="px-6 py-3 bg-surface-container-high hover:bg-primary-fixed text-on-surface font-bold rounded-full transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">edit</span>
+                    Edit
+                </a>
+                <form action="/questions/<%= question._id %>?_method=DELETE" method="POST" class="inline" onsubmit="return confirm('Permanently remove this question?')">
+                    <button type="submit" class="px-6 py-3 bg-error-container hover:bg-error hover:text-white text-error font-bold rounded-full transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined text-lg">delete</span>
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="space-y-10">
+            <div class="space-y-4">
+                <h3 class="text-sm font-black text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+                    <span class="w-1 h-4 bg-primary rounded-full"></span>
+                    Question Text
+                </h3>
+                <p class="text-2xl font-bold text-on-surface leading-snug bg-surface-container-low p-8 rounded-[2rem] border border-outline-variant/20">
+                    <%= question.text %>
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-sm font-black text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+                    <span class="w-1 h-4 bg-primary rounded-full"></span>
+                    Evaluation Options
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <% question.options.forEach((opt, idx) => { %>
+                        <div class="flex items-center gap-4 p-6 rounded-2xl border-2 transition-all <%= idx === question.correctAnswerIndex ? 'border-primary bg-primary/5 shadow-md shadow-primary/5' : 'border-outline-variant/30 bg-white' %>">
+                            <span class="w-10 h-10 flex items-center justify-center rounded-full font-black text-sm <%= idx === question.correctAnswerIndex ? 'bg-primary text-on-primary shadow-lg shadow-primary/20' : 'bg-surface-container text-on-surface-variant' %>">
+                                <%= String.fromCharCode(65 + idx) %>
+                            </span>
+                            <span class="font-bold <%= idx === question.correctAnswerIndex ? 'text-primary' : 'text-on-surface-variant' %>"><%= opt %></span>
+                            <% if (idx === question.correctAnswerIndex) { %>
+                                <div class="ml-auto flex items-center gap-2 bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter">
+                                    <span class="material-symbols-outlined text-xs">verified</span>
+                                    Correct
+                                </div>
+                            <% } %>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <div class="pt-10 border-t border-outline-variant/20 space-y-4">
+                <h3 class="text-sm font-black text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+                    <span class="w-1 h-4 bg-primary rounded-full"></span>
+                    Metadata Tags
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <% if (question.keywords) { %>
+                        <% question.keywords.forEach(keyword => { %>
+                            <span class="px-5 py-2 bg-surface-container-high text-primary font-bold rounded-xl border border-primary/10 transition-all hover:bg-primary-fixed cursor-default">
+                                # <%= keyword %>
+                            </span>
+                        <% }) %>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

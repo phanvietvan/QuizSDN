@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+    <div>
+        <h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Question Bank</h2>
+        <p class="text-on-surface-variant">Your central repository of knowledge blocks and assessment items.</p>
+    </div>
+    <a href="/questions/new" class="bg-white text-primary border border-primary/20 px-8 py-4 rounded-full font-bold text-lg inline-flex items-center gap-3 hover:bg-primary-fixed transition-all duration-300 transform active:scale-95 shadow-sm">
+        <span class="material-symbols-outlined">database</span>
+        New Question
+    </a>
+</div>
+
+<div class="flex flex-col gap-6">
+    <% questions.forEach(question => { %>
+    <div class="group bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_40px_rgba(0,62,199,0.06)] transition-all duration-500 border border-outline-variant/40 hover:border-primary/20">
+        <div class="flex flex-col md:flex-row justify-between gap-6">
+            <div class="flex-1">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="px-3 py-1 bg-primary-fixed text-primary text-[10px] font-black uppercase tracking-widest rounded-lg">
+                        Question ID: <%= question._id.toString().substring(0, 8) %>
+                    </span>
+                    <% if (question.keywords && question.keywords.length > 0) { %>
+                        <% question.keywords.forEach(keyword => { %>
+                            <span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded-md">
+                                #<%= keyword %>
+                            </span>
+                        <% }) %>
+                    <% } %>
+                </div>
+                
+                <h3 class="text-xl font-bold text-on-surface mb-4 leading-snug group-hover:text-primary transition-colors">
+                    <%= question.text %>
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                    <% question.options.forEach((option, index) => { %>
+                        <div class="flex items-center gap-3 p-3 rounded-xl <%= index === question.correctAnswerIndex ? 'bg-primary/5 border border-primary/20' : 'bg-surface-container-lowest border border-outline-variant/30' %>">
+                            <span class="w-6 h-6 flex items-center justify-center rounded-full <%= index === question.correctAnswerIndex ? 'bg-primary text-on-primary' : 'bg-surface-container-highest text-on-surface-variant' %> text-xs font-bold">
+                                <%= String.fromCharCode(65 + index) %>
+                            </span>
+                            <span class="text-sm <%= index === question.correctAnswerIndex ? 'text-primary font-bold' : 'text-on-surface-variant' %>">
+                                <%= option %>
+                            </span>
+                            <% if (index === question.correctAnswerIndex) { %>
+                                <span class="material-symbols-outlined text-primary text-sm ml-auto">check_circle</span>
+                            <% } %>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+            
+            <div class="flex md:flex-col justify-end gap-3 md:border-l md:border-outline-variant/20 md:pl-6">
+                <a href="/questions/<%= question._id %>" class="p-3 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-2xl transition-all" title="View Details">
+                    <span class="material-symbols-outlined">visibility</span>
+                </a>
+                <a href="/questions/<%= question._id %>/edit" class="p-3 text-on-surface-variant hover:text-primary hover:bg-primary-fixed rounded-2xl transition-all" title="Edit Question">
+                    <span class="material-symbols-outlined">edit</span>
+                </a>
+                <form action="/questions/<%= question._id %>?_method=DELETE" method="POST" class="inline" onsubmit="return confirm('Remove this question from the bank?')">
+                    <button type="submit" class="p-3 text-on-surface-variant hover:text-error hover:bg-error-container rounded-2xl transition-all" title="Delete Question">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <% }) %>
+</div>
+
+<% if (questions.length === 0) { %>
+<div class="text-center py-24 bg-surface-container-low rounded-3xl border-2 border-dashed border-outline-variant">
+    <span class="material-symbols-outlined text-6xl text-outline mb-4">help_outline</span>
+    <h3 class="text-xl font-bold text-on-surface">Question bank is empty</h3>
+    <p class="text-on-surface-variant mb-8">Populate your repository with diverse question types.</p>
+    <a href="/questions/new" class="bg-primary text-on-primary px-6 py-3 rounded-full font-bold inline-flex items-center gap-2">
+        <span class="material-symbols-outlined">add</span>
+        New Question
+    </a>
+</div>
+<% } %>
+
+<%- include('../partials/footer') %>
